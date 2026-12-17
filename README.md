@@ -5,7 +5,7 @@ distributor one ID. This project looks at what those customers buy, splits them 
 CRM and sales teams can act on, measures how many new customers stay, and finds which products
 customers are missing.
 
-> Status: **Step 1 of 9 done** (problem and plan). Built one step at a time; each step is written
+> Status: **Step 2 of 9 done** (problem and plan, data design). Built one step at a time; each step is written
 > up before and after the work.
 
 Part of a series on one fictional company, *BuildMart Supply*:
@@ -21,6 +21,8 @@ Part of a series on one fictional company, *BuildMart Supply*:
 |---|---|
 | 2 minutes | This page |
 | 10 minutes | [Problem and plan](docs/00_problem_and_plan.md): the business case, success metrics, risks and plan |
+| 10 more | [Data design](docs/01_data_design.md): the sales data and the patterns planted in it |
+| Want to run it yourself (Thai) | [วิธีรันเองทีละ step](docs/how_to_run_th.md) |
 
 ## How success is measured
 
@@ -38,8 +40,8 @@ Why these targets: [Problem and plan, section 4](docs/00_problem_and_plan.md#4-h
 | # | Step | Status |
 |---|---|---|
 | 1 | [Problem and plan](docs/00_problem_and_plan.md) | ✅ done |
-| 2 | Data design: transaction generator and planted patterns | next |
-| 3 | Data model and exploration | |
+| 2 | [Data design](docs/01_data_design.md): transaction generator and planted patterns | ✅ done |
+| 3 | Data model and exploration | next |
 | 4 | RFM segmentation | |
 | 5 | K-Means clustering vs. RFM | |
 | 6 | Cohort retention | |
@@ -50,6 +52,16 @@ Why these targets: [Problem and plan, section 4](docs/00_problem_and_plan.md#4-h
 ## The data
 
 All data is **synthetic** and the company is **fictional**; no real person's data is used.
+
+| File | Rows | What |
+|---|---|---|
+| `data/raw/orders.csv` | 48,940 | orders Jan 2024 – Jun 2026, recorded against ERP / POS / LINE source IDs |
+| `data/raw/order_lines.csv` | 175,912 | products in each order |
+| `data/raw/products.csv` | 60 | SKUs in 10 categories, price and cost |
+| `data/raw/erp_invoices.csv` | 24,248 | credit invoices: due and paid dates |
+| `data/customer360/customer_xref.csv` | 5,233 | source ID → customer ID, from Customer 360 |
+
+Rebuild with `python data/generate.py` (same files every run).
 
 ## Run it
 
